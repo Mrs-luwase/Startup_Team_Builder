@@ -8,6 +8,16 @@ class AppColors {
   static const ink = Color(0xFF14211B);
   static const mint = Color(0xFFE4EFE8);
   static const fieldBorder = Color(0xFFBFC4C1);
+  static const muted = Color(0xFF56635B);
+  static const line = Color(0xFFDFE7E2);
+  static const red = Color(0xFFC0392B);
+}
+
+class AppText {
+  static const muted = TextStyle(color: AppColors.muted, fontSize: 13, height: 1.4);
+  static const title = TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.ink);
+  static const bold = TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink);
+  static const big = TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.ink, height: 1.15);
 }
 
 ThemeData buildAppTheme() {

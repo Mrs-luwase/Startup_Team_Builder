@@ -2,9 +2,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'repositories/app_repository.dart';
 import 'repositories/auth_repository.dart';
 import 'screens/auth_gate.dart';
+import 'services/cloudinary_service.dart';
 import 'state/auth_state.dart';
+import 'state/browse_state.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -18,9 +21,13 @@ class StartupTeamBuilderApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // One AuthState for the whole app, created once here.
-    return ChangeNotifierProvider(
-      create: (_) => AuthState(AuthRepository()),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthState(AuthRepository())),
+        Provider(create: (_) => AppRepository()),
+        Provider(create: (_) => CloudinaryService()),
+        ChangeNotifierProvider(create: (_) => BrowseState()),
+      ],
       child: MaterialApp(
         title: 'Startup Team Builder',
         debugShowCheckedModeBanner: false,
