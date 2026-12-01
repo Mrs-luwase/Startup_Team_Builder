@@ -9,6 +9,7 @@ import '../widgets/common.dart';
 import 'apply_screen.dart';
 import 'founder_inbox_screen.dart';
 import 'team_board_screen.dart';
+import 'edit_idea_screen.dart';
 
 class IdeaDetailsScreen extends StatefulWidget {
   final String ideaId;
@@ -132,6 +133,17 @@ class _IdeaDetailsScreenState extends State<IdeaDetailsScreen> {
                   ),
                   child: const Text('See applications'),
                 ),
+              if (isFounder) ...[
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.edit_outlined),
+                  label: const Text('Edit this idea'),
+                  onPressed: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => EditIdeaScreen(idea: idea)),
+                  ),
+                ),
+              ],
               if (isFounder) ...[
                 const SizedBox(height: 10),
                 OutlinedButton.icon(

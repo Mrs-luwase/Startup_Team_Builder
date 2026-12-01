@@ -70,7 +70,6 @@ class _TeamBoardScreenState extends State<TeamBoardScreen> {
       ),
     );
     final msg = text.text.trim();
-    text.dispose();
     if (ok != true) return;
     try {
       await _repo.postUpdate(widget.ideaId, me, msg, hours);
@@ -103,7 +102,7 @@ class _TeamBoardScreenState extends State<TeamBoardScreen> {
       ),
     );
     final msg = text.text.trim();
-    text.dispose();
+
     if (ok != true) return;
     try {
       await _repo.addFeedback(widget.ideaId, me, msg);

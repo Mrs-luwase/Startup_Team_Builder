@@ -67,6 +67,20 @@ class AppRepository {
     await batch.commit();
   }
 
+  Future<void> updateIdea(
+      String id, {
+        required String title,
+        required String problem,
+        required String solution,
+        required String sector,
+      }) =>
+      _ideas.doc(id).update({
+        'title': title,
+        'problem': problem,
+        'solution': solution,
+        'sector': sector,
+      });
+
   // ---------- people ----------
   Stream<List<AppUser>> watchPeople() => _users
       .where('lookingForTeam', isEqualTo: true)
