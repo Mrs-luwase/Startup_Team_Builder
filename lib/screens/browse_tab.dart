@@ -32,24 +32,32 @@ class _BrowseTabState extends State<BrowseTab> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+          padding: const EdgeInsets.fromLTRB(20, 32, 20, 0),
           child: Row(
             children: [
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Hi, ${me.name}', style: AppText.muted),
+                    Text(
+                      'Hi, ${me.name.split(' ').first}',
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.green,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                     const Text('Who needs a team?', style: AppText.big),
                   ],
                 ),
               ),
-              Avatar(me.name, size: 44),
+              Avatar(me.name, size: 48),
             ],
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+          padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
           child: Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(color: AppColors.mint, borderRadius: BorderRadius.circular(12)),
@@ -63,7 +71,7 @@ class _BrowseTabState extends State<BrowseTab> {
         ),
         if (!_people) ...[
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
             child: TextField(
               onChanged: filter.setQuery,
               decoration: const InputDecoration(
@@ -79,6 +87,13 @@ class _BrowseTabState extends State<BrowseTab> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: GestureDetector(
+                    onTap: filter.clearSector,
+                    child: Pill('All', selected: filter.sector == null),
+                  ),
+                ),
                 for (final s in kSectors)
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
@@ -100,6 +115,10 @@ class _BrowseTabState extends State<BrowseTab> {
                   builder: (context, ideas) {
                     final q = filter.query.toLowerCase();
                     final shown = ideas.where((i) {
+                      if (i.withdrawn) {
+                        return false;
+                      }
+
                       final okSector = filter.sector == null || i.sector == filter.sector;
                       final okText = q.isEmpty ||
                           i.title.toLowerCase().contains(q) ||

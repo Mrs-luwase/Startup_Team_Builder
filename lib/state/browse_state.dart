@@ -18,4 +18,8 @@ class BrowseState extends ChangeNotifier {
     _sector = _sector == s ? null : s;
     notifyListeners();
   }
+  void clearSector() {
+    _sector = null;
+    notifyListeners();
+  }
 }

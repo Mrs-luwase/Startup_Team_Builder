@@ -129,6 +129,8 @@ class _ApplicationTile extends StatelessWidget {
                 onPressed: () async {
                   try {
                     await repo.withdraw(app.id);
+                  } on AppFailure catch (e) {
+                    if (context.mounted) showSnack(context, e.message);
                   } catch (_) {
                     if (context.mounted) showSnack(context, 'Could not withdraw. Try again.');
                   }

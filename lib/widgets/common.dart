@@ -21,7 +21,7 @@ class StreamView<T> extends StatefulWidget {
 }
 
 class _StreamViewState<T> extends State<StreamView<T>> {
-  late final Stream<List<T>> _stream = widget.create();
+  late  Stream<List<T>> _stream = widget.create();
 
   @override
   Widget build(BuildContext context) {
@@ -29,9 +29,18 @@ class _StreamViewState<T> extends State<StreamView<T>> {
       stream: _stream,
       builder: (context, snap) {
         if (snap.hasError) {
-          return const Message(
-            icon: Icons.wifi_off,
-            text: 'Could not load. Check your internet and try again.',
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Message(
+                icon: Icons.wifi_off,
+                text: 'Could not load. Check your internet and try again.',
+              ),
+              OutlinedButton(
+                onPressed: () => setState(() => _stream = widget.create()),
+                child: const Text('Retry'),
+              ),
+            ],
           );
         }
         if (!snap.hasData) {

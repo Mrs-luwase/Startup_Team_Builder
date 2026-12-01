@@ -81,6 +81,25 @@ class AppRepository {
   Future<void> saveProfile(String uid, {required List<String> skills, required bool lookingForTeam}) =>
       _users.doc(uid).update({'skills': skills, 'lookingForTeam': lookingForTeam});
 
+  Future<void> saveDetails(String uid,
+      {required String headline, required String bio, required String portfolioUrl}) =>
+      _users.doc(uid).update({'headline': headline, 'bio': bio, 'portfolioUrl': portfolioUrl});
+
+  Future<void> saveCertificates(String uid, List<Cert> certs) =>
+      _users.doc(uid).update({'certificates': certs.map((c) => c.toMap()).toList()});
+
+
+  DocumentReference<Map<String, dynamic>> _contactDoc(String uid) =>
+      _users.doc(uid).collection('private').doc('contact');
+
+  Future<Map<String, String>> getContact(String uid) async {
+    final m = (await _contactDoc(uid).get()).data() ?? {};
+    return {'phone': m['phone'] as String? ?? '', 'email': m['email'] as String? ?? ''};
+  }
+
+  Future<void> saveContact(String uid, {required String phone, required String email}) =>
+      _contactDoc(uid).set({'phone': phone, 'email': email});
+
   // ---------- applications ----------
   Stream<List<Application>> _appList(Query<Map<String, dynamic>> q) => q.snapshots().map((s) =>
       _newestFirst(s.docs.map((d) => Application.fromMap(d.id, d.data())).toList(), (a) => a.createdAt));
@@ -99,6 +118,7 @@ class AppRepository {
     required String message,
     required int hours,
   }) async {
+
     // One application per person per idea.
     final ref = _apps.doc('${idea.id}_${user.uid}');
     final old = await ref.get();
@@ -108,6 +128,8 @@ class AppRepository {
         throw AppFailure('You already applied to this idea.');
       }
     }
+    final contact = await getContact(user.uid);
+
     await ref.set({
       'ideaId': idea.id,
       'ideaTitle': idea.title,
@@ -118,16 +140,27 @@ class AppRepository {
       'skills': skills,
       'message': message,
       'hours': hours,
+      'contactPhone': contact['phone'],
+      'contactEmail': contact['email'],
       'status': 'pending',
       'createdAt': FieldValue.serverTimestamp(),
     });
   }
+  Future<void> _closePending(String appId, String newStatus) async {
+    final ref = _apps.doc(appId);
+    await _db.runTransaction((tx) async {
+      final snap = await tx.get(ref);
+      if (!snap.exists) throw AppFailure('This application no longer exists.');
+      if (snap.data()!['status'] != 'pending') {
+        throw AppFailure('This application was already handled.');
+      }
+      tx.update(ref, {'status': newStatus});
+    });
+  }
 
-  Future<void> withdraw(String appId) => _apps.doc(appId).update({'status': 'withdrawn'});
-  Future<void> reject(String appId) => _apps.doc(appId).update({'status': 'rejected'});
+  Future<void> withdraw(String appId) => _closePending(appId, 'withdrawn');
+  Future<void> reject(String appId) => _closePending(appId, 'rejected');
 
-  /// Accept = one transaction: check a seat is free, take it, add the member.
-  /// If two accepts race, only the one that finds a free seat succeeds.
   Future<void> accept(Application a) async {
     final ideaRef = _ideas.doc(a.ideaId);
     final appRef = _apps.doc(a.id);
@@ -138,6 +171,9 @@ class AppRepository {
       final appSnap = await tx.get(appRef);
       if (!ideaSnap.exists || !appSnap.exists) {
         throw AppFailure('This idea or application no longer exists.');
+      }
+      if (ideaSnap.data()!['withdrawn'] == true) {
+        throw AppFailure('This idea is withdrawn. Re-open it first.');
       }
       if (appSnap.data()!['status'] != 'pending') {
         throw AppFailure('This application was already handled.');
@@ -197,4 +233,6 @@ class AppRepository {
         'mentorName': mentor.name,
         'createdAt': FieldValue.serverTimestamp(),
       });
+  Future<void> setIdeaWithdrawn(String id, bool value) =>
+      _ideas.doc(id).update({'withdrawn': value});
 }

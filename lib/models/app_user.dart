@@ -1,3 +1,14 @@
+class Cert {
+  final String title;
+  final String link;
+  const Cert({required this.title, this.link = ''});
+
+  Map<String, String> toMap() => {'title': title, 'link': link};
+
+  factory Cert.fromMap(Map<String, dynamic> m) =>
+      Cert(title: m['title'] as String? ?? '', link: m['link'] as String? ?? '');
+}
+
 class AppUser {
   final String uid;
   final String name;
@@ -5,6 +16,10 @@ class AppUser {
   final List<String> skills;
   final bool lookingForTeam;
   final String photoUrl;
+  final String headline;
+  final String bio;
+  final String portfolioUrl;
+  final List<Cert> certificates;
 
   const AppUser({
     required this.uid,
@@ -13,6 +28,10 @@ class AppUser {
     this.skills = const [],
     this.lookingForTeam = false,
     this.photoUrl = '',
+    this.headline = '',
+    this.bio = '',
+    this.portfolioUrl = '',
+    this.certificates = const [],
   });
 
   bool get isMentor => role == 'mentor';
@@ -25,6 +44,12 @@ class AppUser {
       skills: List<String>.from(map['skills'] as List? ?? []),
       lookingForTeam: map['lookingForTeam'] as bool? ?? false,
       photoUrl: map['photoUrl'] as String? ?? '',
+      headline: map['headline'] as String? ?? '',
+      bio: map['bio'] as String? ?? '',
+      portfolioUrl: map['portfolioUrl'] as String? ?? '',
+      certificates: (map['certificates'] as List? ?? [])
+          .map((c) => Cert.fromMap(Map<String, dynamic>.from(c as Map)))
+          .toList(),
     );
   }
 }

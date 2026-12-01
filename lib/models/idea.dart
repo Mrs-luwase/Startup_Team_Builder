@@ -29,6 +29,7 @@ class Idea {
   final List<String> memberIds;
   final String imageUrl;
   final DateTime? createdAt;
+  final bool withdrawn;
 
   const Idea({
     required this.id,
@@ -42,6 +43,7 @@ class Idea {
     required this.memberIds,
     this.imageUrl = '',
     this.createdAt,
+    this.withdrawn = false,
   });
 
   bool get isTeamFull => roles.every((r) => r.isFull);
@@ -60,6 +62,7 @@ class Idea {
       memberIds: List<String>.from(m['memberIds'] as List? ?? []),
       imageUrl: m['imageUrl'] as String? ?? '',
       createdAt: toDate(m['createdAt']),
+      withdrawn: m['withdrawn'] as bool? ?? false,
     );
   }
 }

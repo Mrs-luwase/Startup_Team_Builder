@@ -6,6 +6,7 @@ import '../models/idea.dart';
 import '../repositories/app_repository.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import 'applicant_profile_screen.dart';
 
 class FounderInboxScreen extends StatelessWidget {
   final Idea idea;
@@ -83,6 +84,16 @@ class _TileState extends State<_Tile> {
           const SizedBox(height: 10),
           Text(a.message, style: const TextStyle(fontSize: 14, height: 1.4)),
           const SizedBox(height: 12),
+
+          TextButton.icon(
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            onPressed: () => Navigator.push(
+                context, MaterialPageRoute(builder: (_) => ApplicantProfileScreen(app: a))),
+            icon: const Icon(Icons.person_search_outlined),
+            label: const Text('View profile and certificates'),
+          ),
+          const SizedBox(height: 4),
+
           if (a.isPending)
             Row(
               children: [

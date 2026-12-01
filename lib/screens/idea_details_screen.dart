@@ -50,6 +50,11 @@ class _IdeaDetailsScreenState extends State<IdeaDetailsScreen> {
                 const SizedBox(height: 16),
               ],
               Text(idea.title, style: AppText.big),
+              if (idea.withdrawn)
+                const Padding(
+                  padding: EdgeInsets.only(top: 8),
+                  child: Pill('Withdrawn by the founder'),
+                ),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -104,7 +109,7 @@ class _IdeaDetailsScreenState extends State<IdeaDetailsScreen> {
                           ),
                           if (r.isFull)
                             const Pill('Closed')
-                          else if (!me.isMentor && !isFounder && !isMember)
+                          else if (!idea.withdrawn && !me.isMentor && !isFounder && !isMember)
                             FilledButton(
                               style: FilledButton.styleFrom(minimumSize: const Size(90, 40)),
                               onPressed: () => Navigator.push(
@@ -127,6 +132,40 @@ class _IdeaDetailsScreenState extends State<IdeaDetailsScreen> {
                   ),
                   child: const Text('See applications'),
                 ),
+              if (isFounder) ...[
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  icon: Icon(idea.withdrawn ? Icons.replay : Icons.visibility_off_outlined),
+                  label: Text(idea.withdrawn ? 'Re-open this idea' : 'Withdraw this idea'),
+                  onPressed: () async {
+                    final repo = context.read<AppRepository>();
+                    if (!idea.withdrawn) {
+                      final ok = await showDialog<bool>(
+                        context: context,
+                        builder: (ctx) => AlertDialog(
+                          title: const Text('Withdraw this idea?'),
+                          content: const Text(
+                              'It disappears from Browse and nobody can apply. Your current team keeps its board. You can re-open it later.'),
+                          actions: [
+                            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+                            FilledButton(
+                              style: FilledButton.styleFrom(minimumSize: const Size(90, 44)),
+                              onPressed: () => Navigator.pop(ctx, true),
+                              child: const Text('Withdraw'),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (ok != true) return;
+                    }
+                    try {
+                      await repo.setIdeaWithdrawn(idea.id, !idea.withdrawn);
+                    } catch (_) {
+                      if (context.mounted) showSnack(context, 'Could not update. Try again.');
+                    }
+                  },
+                ),
+              ],
               if (isFounder || isMember || me.isMentor) ...[
                 const SizedBox(height: 10),
                 OutlinedButton(

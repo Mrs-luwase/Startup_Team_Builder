@@ -7,6 +7,8 @@ class Application {
   final int hours;
   final DateTime? createdAt;
 
+  final String contactPhone, contactEmail;
+
   const Application({
     required this.id,
     required this.ideaId,
@@ -20,6 +22,8 @@ class Application {
     required this.skills,
     required this.hours,
     this.createdAt,
+    this.contactPhone = '',
+    this.contactEmail = '',
   });
 
   bool get isPending => status == 'pending';
@@ -37,5 +41,7 @@ class Application {
         skills: List<String>.from(m['skills'] as List? ?? []),
         hours: (m['hours'] as num?)?.toInt() ?? 0,
         createdAt: toDate(m['createdAt']),
+        contactPhone: m['contactPhone'] as String? ?? '',
+        contactEmail: m['contactEmail'] as String? ?? '',
       );
 }
