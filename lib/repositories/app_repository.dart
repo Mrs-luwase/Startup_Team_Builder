@@ -73,12 +73,14 @@ class AppRepository {
         required String problem,
         required String solution,
         required String sector,
+        String? imageUrl,
       }) =>
       _ideas.doc(id).update({
         'title': title,
         'problem': problem,
         'solution': solution,
         'sector': sector,
+        if (imageUrl != null) 'imageUrl': imageUrl,
       });
 
   // ---------- people ----------

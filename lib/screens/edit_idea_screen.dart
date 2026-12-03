@@ -6,6 +6,10 @@ import '../repositories/app_repository.dart';
 import '../utils.dart';
 import '../widgets/common.dart';
 
+import 'dart:typed_data';
+import 'package:image_picker/image_picker.dart';
+import '../services/cloudinary_service.dart';
+
 class EditIdeaScreen extends StatefulWidget {
   final Idea idea;
   const EditIdeaScreen({super.key, required this.idea});
@@ -23,6 +27,9 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
   kSectors.contains(widget.idea.sector) ? widget.idea.sector : null;
   bool _busy = false;
 
+  XFile? _image;
+  Uint8List? _preview;
+
   @override
   void dispose() {
     _title.dispose();
@@ -36,20 +43,37 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
           ? '$what must be at least $n characters.'
           : null;
 
+  Future<void> _pickImage() async {
+    final file = await context.read<CloudinaryService>().pick();
+    if (file == null) return;
+    final bytes = await file.readAsBytes();
+    if (!mounted) return;
+    setState(() {
+      _image = file;
+      _preview = bytes;
+    });
+  }
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
     setState(() => _busy = true);
     try {
+      String? imageUrl;
+      if (_image != null) {
+        imageUrl = await context.read<CloudinaryService>().upload(_image!);
+      }
       await context.read<AppRepository>().updateIdea(
         widget.idea.id,
         title: _title.text.trim(),
         problem: _problem.text.trim(),
         solution: _solution.text.trim(),
         sector: _sector!,
+        imageUrl: imageUrl,
       );
       if (!mounted) return;
       Navigator.pop(context);
       showSnack(context, 'Idea updated.');
+    } on UploadFailure catch (e) {
+      if (mounted) showSnack(context, e.message);
     } catch (_) {
       if (mounted) showSnack(context, 'Could not save. Try again.');
     } finally {
@@ -66,6 +90,35 @@ class _EditIdeaScreenState extends State<EditIdeaScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
           children: [
+            InkWell(
+              onTap: _busy ? null : _pickImage,
+              borderRadius: BorderRadius.circular(16),
+              child: Container(
+                height: 160,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE3EEE6),
+                  borderRadius: BorderRadius.circular(16),
+                  image: _preview != null
+                      ? DecorationImage(image: MemoryImage(_preview!), fit: BoxFit.cover)
+                      : (widget.idea.imageUrl.isNotEmpty
+                      ? DecorationImage(
+                      image: NetworkImage(widget.idea.imageUrl),
+                      fit: BoxFit.cover)
+                      : null),
+                ),
+                child: const Align(
+                  alignment: Alignment.bottomRight,
+                  child: Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Chip(
+                      avatar: Icon(Icons.edit, size: 16),
+                      label: Text('Change photo'),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
             TextFormField(
               controller: _title,
               decoration: const InputDecoration(labelText: 'Idea name'),
