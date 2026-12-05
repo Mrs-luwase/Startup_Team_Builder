@@ -11,6 +11,7 @@ import '../utils.dart';
 import '../widgets/common.dart';
 import '../widgets/idea_card.dart';
 import 'idea_details_screen.dart';
+import '../widgets/brand_bar.dart';
 
 class BrowseTab extends StatefulWidget {
   const BrowseTab({super.key});
@@ -39,6 +40,14 @@ class _BrowseTabState extends State<BrowseTab> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const Padding(
+                      padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
+                      child: BrandBar(),
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.fromLTRB(20, 18, 20, 8),
+                      child: Text('My ideas', style: AppText.big),
+                    ),
                     Text(
                       'Hi, ${me.name.split(' ').first}',
                       style: const TextStyle(

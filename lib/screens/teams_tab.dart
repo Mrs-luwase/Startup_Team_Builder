@@ -5,6 +5,7 @@ import '../models/idea.dart';
 import '../repositories/app_repository.dart';
 import '../state/auth_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/brand_bar.dart';
 import '../widgets/common.dart';
 import '../widgets/idea_card.dart';
 import 'team_board_screen.dart';
@@ -19,8 +20,12 @@ class TeamsTab extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const Padding(
+          padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
+          child: BrandBar(),
+        ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 4),
           child: Text(me.isMentor ? 'All teams' : 'My teams', style: AppText.big),
         ),
         if (me.isMentor)
@@ -35,7 +40,7 @@ class TeamsTab extends StatelessWidget {
             builder: (context, teams) => ListView.separated(
               padding: const EdgeInsets.all(20),
               itemCount: teams.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (_, i) => IdeaCard(
                 idea: teams[i],
                 onTap: () => Navigator.push(

@@ -10,6 +10,7 @@ import '../widgets/common.dart';
 import '../widgets/idea_card.dart';
 import 'idea_details_screen.dart';
 import 'pitch_idea_screen.dart';
+import '../widgets/brand_bar.dart';
 
 class MyIdeasTab extends StatelessWidget {
   const MyIdeasTab({super.key});
@@ -25,7 +26,11 @@ class MyIdeasTab extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Padding(
-            padding: EdgeInsets.fromLTRB(20, 16, 20, 8),
+            padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
+            child: BrandBar(),
+          ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(20, 18, 20, 8),
             child: Text('My ideas', style: AppText.big),
           ),
           const TabBar(

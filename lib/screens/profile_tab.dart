@@ -10,6 +10,7 @@ import '../utils.dart';
 import '../widgets/common.dart';
 import '../widgets/links.dart';
 import 'edit_profile_screen.dart';
+import '../widgets/brand_bar.dart';
 
 class ProfileTab extends StatefulWidget {
   const ProfileTab({super.key});
@@ -130,8 +131,10 @@ class _ProfileTabState extends State<ProfileTab> {
         final me = snap.data;
         if (me == null) return const Center(child: CircularProgressIndicator());
         return ListView(
-          padding: const EdgeInsets.fromLTRB(20, 28, 20, 28),
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
           children: [
+            const BrandBar(),
+            const SizedBox(height: 18),
             const Text('Profile', style: AppText.big),
             const SizedBox(height: 18),
             AppCard(
