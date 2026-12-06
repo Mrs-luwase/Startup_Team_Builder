@@ -13,7 +13,8 @@ A mobile app that connects people with real problems to students with the skills
 ![Provider](https://img.shields.io/badge/State-Provider-1B5E3A?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 
-[Download the APK](https://github.com/Mrs-luwase/Startup_Team_Builder/releases) · [Design on Figma](https://www.figma.com/design/2q1nVGdCAQTy2tkt3jtxqc/Startup-Team-Builder?node-id=0-1&t=NkJsBat6XSRNwWp4-1)
+[Download the APK](https://github.com/Mrs-luwase/Startup_Team_Builder/releases) · [Design on Figma](https://www.figma.com/design/2q1nVGdCAQTy2tkt3jtxqc/Startup-Team-Builder?node-id=0-1&t=NkJsBat6XSRNwWp4-1)· [Watch Demo](https://youtu.be/ztlQVF9YEdE?si=Nd4t-aiKUimh_rcB)
+
 
 </div>
 
@@ -222,6 +223,7 @@ The biggest lesson was not a technique. It was that most bugs are not about code
 - **Kinyarwanda** language option
 - **Judge scoring** for demo day
 - Edit roles on a live idea, with checks so seat counts never break
+- **UserNotifier for the founder and Builder.** To know updates once on their menu dashboard easily.
 
 ## Known choices
 
@@ -236,6 +238,6 @@ The biggest lesson was not a technique. It was that most bugs are not about code
 
 If this idea speaks to you, give the repo a star.
 
-Dev ~Leiss U.
+Author ~ Leiss Uwase 27064
 
 </div>
